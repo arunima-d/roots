@@ -67,6 +67,7 @@
   margin: auto;
   display: block;
   overflow: visible;
+  pointer-events: none; /* the button, not the icon inside it, takes the hover */
 }
 
 .sk-icon use { fill: var(--key-ink); }
@@ -83,7 +84,8 @@
 .sk-item--reflection { --fill: var(--lime); }
 
 .sk-icon:hover,
-.sk-icon:focus-visible {
+.sk-icon:focus-visible,
+.sk-item.is-open .sk-icon {
   background: var(--fill);
   outline: none;
 }
@@ -110,7 +112,8 @@
 }
 
 .sk-icon:hover + .sk-card,
-.sk-icon:focus-visible + .sk-card {
+.sk-icon:focus-visible + .sk-card,
+.sk-item.is-open .sk-card {
   opacity: 1;
   transform: none;
 }

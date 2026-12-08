@@ -46,6 +46,20 @@
   ).join("");
   document.body.appendChild(key);
 
+  // Open a card from script as well as from CSS :hover. Some browsers (Safari in particular) don't
+  // always pass :hover up from the SVG <use> icon to its button, so the card never showed.
+  key.querySelectorAll(".sk-item").forEach((item) => {
+    const btn = item.querySelector(".sk-icon");
+    const open = () => item.classList.add("is-open");
+    const close = () => item.classList.remove("is-open");
+    btn.addEventListener("pointerenter", open);
+    btn.addEventListener("mouseenter", open);
+    btn.addEventListener("pointerleave", close);
+    btn.addEventListener("mouseleave", close);
+    btn.addEventListener("focus", open);
+    btn.addEventListener("blur", close);
+  });
+
   // Back button, artifact pages only. Arrow drawn as in Figma (49 × 41 frame, 2px lines).
   const artifactPage = document.body.matches(".paisley-page, .khaki-page, .bangles-page, .dupatta-page");
   let back = null;
