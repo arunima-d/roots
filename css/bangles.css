@@ -1,0 +1,272 @@
+/* Bangles & Jhumkas timeline — Figma frame "bangles and jhumkas page" (1512 × 982). Same build as css/khaki.css,
+   recoloured: yellow background, navy lines and icons, lavender fills.
+   Positions are Figma coordinates, passed in as --x / --y / --w and multiplied by --u.
+   --oy (set by js/bangles.js) shifts everything down/up so the title sits in the middle of the window. */
+
+.bangles-page {
+  --bg: #f0cf01;
+  --ink: #0f4177;
+  --lav: #a2a0d8;
+  background: var(--bg);
+  overflow: hidden; /* one screen tall: no vertical scrolling */
+  /* 1 Figma px. Scales with the window width, but shrinks on short windows so everything fits. */
+  --u: min(calc(100vw / 1512), calc(100vh / 800));
+}
+
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.stage {
+  position: relative;
+  width: calc(1512 * var(--u));
+  margin: 0 auto;
+  height: 100vh;
+  height: 100dvh;
+  overflow: visible;
+}
+
+.tile,
+.title,
+.card,
+.photo {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc((var(--y) + var(--oy, 0)) * var(--u));
+}
+
+/* ---------- Title ---------- */
+
+.title {
+  /* outer navy outline (Figma "Rectangle 128") */
+  --x: 606;
+  --y: 477;
+  margin: 0;
+  width: calc(279 * var(--u));
+  height: calc(139 * var(--u));
+  box-shadow: inset 0 0 0 calc(2 * var(--u)) var(--ink);
+  z-index: 1;
+}
+
+/* navy block (Figma "Rectangle 71") */
+.title-box {
+  position: absolute;
+  left: calc(11 * var(--u));
+  top: calc(10 * var(--u));
+  width: calc(257 * var(--u));
+  height: calc(119 * var(--u));
+  background: var(--ink);
+}
+
+/* the words "Bangles & Jhumkas" (Roca, lavender) */
+.title-word {
+  position: absolute;
+  left: calc(29.63 * var(--u));
+  top: calc(26.82 * var(--u));
+  width: calc(225 * var(--u));
+  height: calc(80 * var(--u));
+  overflow: visible;
+}
+
+/* ---------- Timeline icons ---------- */
+
+.tile {
+  --s: 46.331;
+  display: block;
+  width: calc(var(--s) * var(--u));
+  height: calc(var(--s) * var(--u));
+  padding: 0;
+  border: calc(2 * var(--u)) solid var(--ink);
+  background: transparent; /* "clear": no fill, the yellow shows through */
+  cursor: pointer;
+  z-index: 2;
+  transition: opacity 0.15s ease;
+}
+
+.tile--lav {
+  background: var(--lav);
+}
+
+.tile--navy {
+  background: var(--ink);
+}
+
+.tile.tile--navy use {
+  fill: var(--bg);
+}
+
+.tile:focus-visible {
+  outline: calc(3 * var(--u)) solid var(--lav);
+  outline-offset: calc(2 * var(--u));
+}
+
+.tile.is-open {
+  opacity: 0;
+}
+
+.tile svg,
+.card-corner svg,
+.photo-corner svg {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  display: block;
+  overflow: visible;
+}
+
+.tile use,
+.card use,
+.photo use {
+  fill: var(--ink);
+}
+
+/* Icon size inside its square, taken from the Figma layers */
+.i-a { width: 72.25%; height: 85.28%; }
+.i-b { width: 77.33%; height: 79.7%; }
+.i-c { width: 87.99%; height: 77.67%; }
+.i-d { width: 98.65%; height: 98.81%; }
+
+/* ---------- Hover card ---------- */
+
+.card {
+  --rule: var(--ink);
+  --band: 31;
+  --line: calc(1 * var(--u));
+  --b: calc(var(--band) * var(--u));
+  width: calc(311 * var(--u));
+  margin: 0;
+  padding: calc(42 * var(--u));
+  border: calc(2 * var(--u)) solid var(--ink);
+  background-color: var(--bg);
+  /* the thin grid lines 31px in from every edge */
+  background-image:
+    linear-gradient(var(--rule), var(--rule)),
+    linear-gradient(var(--rule), var(--rule)),
+    linear-gradient(var(--rule), var(--rule)),
+    linear-gradient(var(--rule), var(--rule));
+  background-size:
+    var(--line) 100%,
+    var(--line) 100%,
+    100% var(--line),
+    100% var(--line);
+  background-position:
+    calc(var(--b) - 2 * var(--u)) 0,
+    calc(100% - var(--b) + 2 * var(--u)) 0,
+    0 calc(var(--b) - 2 * var(--u)),
+    0 calc(100% - var(--b) + 2 * var(--u));
+  background-repeat: no-repeat;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: calc(14 * var(--u));
+  line-height: calc(16 * var(--u));
+  white-space: pre-line;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.15);
+  transition:
+    opacity 0.18s ease,
+    transform 0.22s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.card--lav {
+  background-color: var(--lav);
+}
+
+/* navy card, like the navy squares: yellow text, lines and icons */
+.card--navy {
+  --rule: var(--bg);
+  background-color: var(--ink);
+  color: var(--bg);
+}
+
+.card.card--navy use {
+  fill: var(--bg);
+}
+
+.card.is-open {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.card p {
+  margin: 0;
+}
+
+.card-corner,
+.photo-corner {
+  position: absolute;
+  width: calc(var(--b) - 3 * var(--u));
+  height: calc(var(--b) - 3 * var(--u));
+}
+
+.card-corner.tl, .photo-corner.tl { top: 0; left: 0; }
+.card-corner.tr, .photo-corner.tr { top: 0; right: 0; }
+.card-corner.bl, .photo-corner.bl { bottom: 0; left: 0; }
+.card-corner.br, .photo-corner.br { bottom: 0; right: 0; }
+
+/* ---------- Image frames ---------- */
+
+.photo {
+  --band: 23;
+  --b: calc(var(--band) * var(--u));
+  --line: calc(1 * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  margin: 0;
+  border: calc(2 * var(--u)) solid var(--ink);
+  background-color: var(--lav);
+  background-image:
+    linear-gradient(var(--ink), var(--ink)),
+    linear-gradient(var(--ink), var(--ink)),
+    linear-gradient(var(--ink), var(--ink)),
+    linear-gradient(var(--ink), var(--ink));
+  background-size:
+    var(--line) 100%,
+    var(--line) 100%,
+    100% var(--line),
+    100% var(--line);
+  background-position:
+    calc(var(--b) - 2 * var(--u)) 0,
+    calc(100% - var(--b) + 2 * var(--u)) 0,
+    0 calc(var(--b) - 2 * var(--u)),
+    0 calc(100% - var(--b) + 2 * var(--u));
+  background-repeat: no-repeat;
+  z-index: 1;
+}
+
+.photo--bg {
+  background-color: var(--bg);
+}
+
+.photo img,
+.photo-empty {
+  position: absolute;
+  inset: calc(var(--b) - 2 * var(--u) + var(--line));
+  width: calc(100% - 2 * (var(--b) - 2 * var(--u) + var(--line)));
+  height: calc(100% - 2 * (var(--b) - 2 * var(--u) + var(--line)));
+  object-fit: cover;
+  display: block;
+}
+
+/* Stand-in until the real images arrive */
+.photo-empty {
+  display: grid;
+  place-items: center;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: calc(14 * var(--u));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .tile {
+    transition: none;
+  }
+}

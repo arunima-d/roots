@@ -1,0 +1,277 @@
+/* Icon key, shared by every Roots page (markup from js/key.js).
+   Figma frame "landing page": key box at 1210,870 (244 × 66) in a 1512 × 982 frame, i.e. 58 from
+   the right edge and 46 from the bottom. --ku is one Figma pixel, fitted to the screen like the landing. */
+
+/* Colours: brown on cream by default; each page can set --key-ink / --key-bg (see the end of this file). */
+:root {
+  --key-ink: #410708;
+  --key-bg: var(--cream);
+}
+
+.site-key {
+  --ku: min(100vw / 1512, 100vh / 982);
+  --orange: #e38203;
+  --lavender: #a2a0d8;
+
+  position: fixed;
+  right: calc(58 * var(--ku));
+  bottom: calc(46 * var(--ku));
+  z-index: 1000;
+  width: calc(244 * var(--ku));
+  height: calc(66 * var(--ku));
+  border: calc(2 * var(--ku)) solid var(--key-ink);
+  background: var(--key-bg);
+  color: var(--key-ink);
+  font-family: var(--serif);
+
+  opacity: 0;
+  transform: translateY(calc(10 * var(--ku)));
+  transition:
+    opacity 1600ms ease var(--delay, 0ms),
+    transform 1800ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay, 0ms);
+}
+
+.site-key.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* while hidden (e.g. during the opening essay) it can't be hovered or clicked */
+.site-key:not(.is-in) {
+  pointer-events: none;
+}
+
+.sk-item {
+  display: contents;
+}
+
+/* Squares at 11, 70, 129, 188 inside the box (59 apart), 10 from its top */
+.sk-icon {
+  position: absolute;
+  left: calc((9 + var(--n) * 59) * var(--ku));
+  top: calc(8 * var(--ku));
+  width: calc(45.435 * var(--ku));
+  height: calc(45.435 * var(--ku));
+  margin: 0;
+  padding: 0;
+  border: calc(2 * var(--ku)) solid var(--key-ink);
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+
+.sk-icon svg {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  display: block;
+  overflow: visible;
+}
+
+.sk-icon use { fill: var(--key-ink); }
+
+/* Icon size inside its square, taken from the Figma layers (same as css/opening.css) */
+.sk-icon--a svg { width: 72.25%; height: 85.28%; }
+.sk-icon--b svg { width: 77.33%; height: 79.7%; }
+.sk-icon--c svg { width: 87.99%; height: 77.67%; }
+.sk-icon--d svg { width: 98.65%; height: 98.81%; }
+
+.sk-item--history { --fill: var(--teal); }
+.sk-item--etymology { --fill: var(--orange); }
+.sk-item--significance { --fill: var(--lavender); }
+.sk-item--reflection { --fill: var(--lime); }
+
+.sk-icon:hover,
+.sk-icon:focus-visible {
+  background: var(--fill);
+  outline: none;
+}
+
+/* ---------- Hover cards: 244 × 170, 11 above the key ---------- */
+
+.sk-card {
+  position: absolute;
+  left: calc(-2 * var(--ku));
+  bottom: calc((66 - 2 + 11) * var(--ku));
+  width: calc(244 * var(--ku));
+  height: calc(170 * var(--ku));
+  padding: calc(12 * var(--ku)) calc(12 * var(--ku)) 0;
+  border: calc(2 * var(--ku)) solid var(--key-ink);
+  background: var(--fill);
+  color: var(--key-ink);
+  text-align: left;
+  opacity: 0;
+  transform: translateY(calc(6 * var(--ku)));
+  pointer-events: none;
+  transition:
+    opacity 260ms ease,
+    transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.sk-icon:hover + .sk-card,
+.sk-icon:focus-visible + .sk-card {
+  opacity: 1;
+  transform: none;
+}
+
+.sk-card p {
+  margin: 0;
+  letter-spacing: 0;
+}
+
+.sk-card-title {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: calc(18 * var(--ku));
+  line-height: calc(20 * var(--ku));
+  margin-bottom: calc(6 * var(--ku)) !important;
+}
+
+.sk-card-text {
+  font-family: var(--serif);
+  font-style: normal;
+  font-weight: 400;
+  font-size: calc(16 * var(--ku));
+  line-height: calc(18 * var(--ku));
+}
+
+/* ---------- Back button (artifact pages, top-left) ----------
+   Figma frame "back button" (49 × 41): a 27px arrow, 2px lines, in the page's ink colour.
+   Mirrors the key: the arrow starts 58 from the left edge, like the key ends 58 from the right. */
+
+.site-back {
+  --ku: min(100vw / 1512, 100vh / 982);
+  position: fixed;
+  left: calc(48 * var(--ku));
+  top: calc(36 * var(--ku));
+  z-index: 1000;
+  display: block;
+  width: calc(49 * var(--ku));
+  height: calc(41 * var(--ku));
+  color: var(--key-ink);
+
+  opacity: 0;
+  transition:
+    opacity 1600ms ease var(--delay, 0ms),
+    transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.site-back.is-in {
+  opacity: 1;
+}
+
+.site-back svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.site-back line {
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.site-back:hover,
+.site-back:focus-visible {
+  transform: translateX(calc(-4 * var(--ku)));
+  outline: none;
+}
+
+.site-back:focus-visible svg {
+  outline: calc(2 * var(--ku)) solid currentColor;
+  outline-offset: calc(2 * var(--ku));
+}
+
+/* The page's illustration from the landing page, at 50% size, to the right of the back button */
+.site-art {
+  --ku: min(100vw / 1512, 100vh / 982);
+  position: fixed;
+  left: calc(110 * var(--ku));
+  top: calc(36 * var(--ku));
+  z-index: 999;
+  width: calc(var(--w) * 0.5 * var(--ku));
+  height: auto;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1600ms ease var(--delay, 0ms);
+}
+
+.site-art.is-in {
+  opacity: 1;
+}
+
+/* ---------- "Open all" button (artifact pages, bottom-left) ----------
+   Figma frame "open all": a 100 × 34 box with a 2px line, "OPEN ALL" in 16px Garamond.
+   Mirrors the key: 58 from the left edge, 46 from the bottom. */
+
+.site-open-all {
+  --ku: min(100vw / 1512, 100vh / 982);
+  position: fixed;
+  left: calc(58 * var(--ku));
+  bottom: calc(46 * var(--ku));
+  z-index: 1000;
+  width: calc(100 * var(--ku));
+  height: calc(34 * var(--ku));
+  margin: 0;
+  padding: 0;
+  border: calc(2 * var(--ku)) solid var(--key-ink);
+  border-radius: 0;
+  background: var(--key-bg);
+  color: var(--key-ink);
+  font-family: var(--serif);
+  font-size: calc(16 * var(--ku));
+  line-height: calc(18 * var(--ku));
+  letter-spacing: 0;
+  text-align: center;
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity 1600ms ease var(--delay, 0ms),
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.site-open-all.is-in {
+  opacity: 1;
+}
+
+.site-open-all:not(.is-in) {
+  pointer-events: none;
+}
+
+.site-open-all:hover,
+.site-open-all:focus-visible,
+.site-open-all[aria-pressed="true"] {
+  background: var(--key-ink);
+  color: var(--key-bg);
+  outline: none;
+}
+
+/* ---------- Page colours ---------- */
+
+/* Khaki and Bangles & Jhumkas use their deep blue instead of brown, on the page's own background */
+body.khaki-page,
+body.bangles-page {
+  --key-ink: #0f4177;
+  --key-bg: var(--bg);
+}
+
+body.paisley-page {
+  --key-bg: #e38203;
+}
+
+body.dupatta-page {
+  --key-bg: var(--bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-key,
+  .site-back,
+  .site-open-all {
+    transform: none;
+    transition: opacity 600ms ease;
+  }
+}

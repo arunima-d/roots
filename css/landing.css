@@ -1,0 +1,180 @@
+/* Landing page — Figma frame "landing page" (1512 × 982), plus the four "… hover" cards.
+   Markup is built by js/landing.js. Positions are Figma coordinates (--x/--y/--w/--h) × --u.
+   Here --u fits the whole frame on screen, so the landing never needs scrolling. */
+
+.landing {
+  --u: min(100vw / 1512, 100vh / 982);
+  --orange: #e38203;
+  --navy: #0f4177;
+  --lavender: #a2a0d8;
+
+  position: relative;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+.lp-stage {
+  position: relative;
+  width: calc(1512 * var(--u));
+  height: calc(982 * var(--u));
+}
+
+.lp-art,
+.lp-label,
+.lp-intro,
+.lp-intro-title,
+.lp-intro-text,
+.lp-begin {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+}
+
+/* Icon shapes (the hidden <svg> sprite) take no space. */
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* ---------- Fade in, one piece after another ---------- */
+
+.lp-fade {
+  opacity: 0;
+  transform: translateY(calc(10 * var(--u)));
+  transition:
+    opacity 1600ms ease,
+    transform 1800ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* a short blank pause first, then each piece follows the one before */
+  transition-delay: calc(700ms + var(--i, 0) * 380ms);
+}
+
+.landing.is-in .lp-fade {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Description card and "Back to the beginning" (top left) ---------- */
+
+.lp-intro {
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  /* 2px, the same as the name cards' borders (Aru) */
+  border: calc(2 * var(--u)) solid var(--brown);
+}
+
+/* children are placed from the card's outer corner, so take off the 2px border */
+.lp-intro-title,
+.lp-intro-text {
+  left: calc((var(--x) - 2) * var(--u));
+  top: calc((var(--y) - 2) * var(--u));
+  width: calc(var(--w) * var(--u));
+  margin: 0;
+}
+
+.lp-intro-title img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lp-intro-text {
+  font-family: var(--serif);
+  font-size: calc(16 * var(--u));
+  line-height: calc(18 * var(--u));
+  color: var(--brown);
+}
+
+.lp-begin {
+  font-family: var(--serif);
+  font-size: calc(16 * var(--u));
+  line-height: calc(18 * var(--u));
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--brown);
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% calc(1 * var(--u));
+  transition:
+    opacity 1600ms ease,
+    transform 1800ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-size 300ms ease;
+  transition-delay: calc(700ms + var(--i, 0) * 380ms), calc(700ms + var(--i, 0) * 380ms), 0ms;
+}
+
+.lp-begin:hover,
+.lp-begin:focus-visible {
+  background-size: 100% calc(1 * var(--u));
+  outline: none;
+}
+
+/* ---------- Artifacts ---------- */
+
+.lp-art {
+  display: block;
+  width: calc(var(--w) * var(--u));
+}
+
+.lp-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 400ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.lp-art:hover img,
+.lp-art:focus-visible img {
+  transform: scale(1.015);
+}
+
+/* The artwork PNGs have transparent edges: only the drawn parts should catch the mouse. */
+.lp-art { pointer-events: none; }
+.lp-art img { pointer-events: auto; }
+
+/* ---------- Name cards (images exported from Figma) ---------- */
+
+.lp-label {
+  display: block;
+  width: calc(var(--w) * var(--u));
+}
+
+.lp-label img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.lp-label:hover img,
+.lp-label:focus-visible img {
+  transform: translateY(calc(-3 * var(--u)));
+}
+
+/* ---------- In index.html: a blank screen between the essay and the landing ---------- */
+
+.landing-gap {
+  height: 90vh;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-fade {
+    transform: none;
+    transition: opacity 600ms ease;
+    transition-delay: 0ms;
+  }
+}
+
+/* When the reader stops scrolling close to the landing, settle it into place. */
+html:has(.landing[data-landing="scroll"]) {
+  scroll-snap-type: y proximity;
+}
+
+.landing[data-landing="scroll"] {
+  scroll-snap-align: start;
+}

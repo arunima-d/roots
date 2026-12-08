@@ -1,0 +1,35 @@
+/* Shared across every Roots page */
+:root {
+  --cream: #f5ddd1;
+  --brown: #410708;
+  --teal: #8dcbb7;
+  --lime: #f0cf01;
+
+  /* 1 design pixel. The Figma frames are 1512px wide, so everything scales with the window. */
+  --u: calc(100vw / 1512);
+
+  --serif: "garamond-premier-pro", Garamond, "Times New Roman", serif;
+  --display: "roca", Georgia, serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--brown);
+  font-family: var(--serif);
+}
+
+body {
+  overflow-x: clip;
+}
+
+.page {
+  min-height: 100vh;
+}
